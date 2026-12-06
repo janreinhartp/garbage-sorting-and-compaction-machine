@@ -3,7 +3,7 @@
 
 **Document ID:** PRD-001  
 **Version:** 1.4  
-**Status:** Final
+**Status:** Design baseline (BOM open)
 
 ## 1. Purpose
 

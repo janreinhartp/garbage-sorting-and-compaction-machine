@@ -3,7 +3,7 @@
 
 **Document ID:** SW-001  
 **Version:** 1.4  
-**Status:** Final
+**Status:** Design baseline (BOM open)
 
 ## 1. Technology Stack
 
@@ -691,6 +691,13 @@ modbus:
   bytesize: 8
   timeout_seconds: 1.0
 
+io:
+  modules:
+    module_a:
+      slave_id: null     # TBD: match DIP switches A0-A5 at install (proposed 0x01). null blocks start.
+    module_b:
+      slave_id: null     # TBD: match DIP switches at install (proposed 0x02). null blocks start.
+
 web:
   host: 0.0.0.0          # bind to the local network interface
   port: 8000
@@ -706,7 +713,7 @@ web:
     key_path: ""
 ```
 
-These are initial values only. Confirm serial settings and timings against the selected hardware before operation. Configuration validation must reject a zero or missing station travel time and any travel time above `max_travel_ms`, so automatic operation cannot start before calibration.
+These are initial values only. Confirm serial settings and timings against the selected hardware before operation. Configuration validation must also reject a null `io.modules.*.slave_id`. Slave IDs are set on the N4D8B08 DIP switches and recorded in `07-io-schedule.md`. Configuration validation must reject a zero or missing station travel time and any travel time above `max_travel_ms`, so automatic operation cannot start before calibration.
 
 The `bins` values seed the database on first start. After that, the database is authoritative for bin categories, thresholds, and the unidentified limit, and Admins change them from the dashboard. The session secret is read from an environment variable and is never stored in the repository.
 

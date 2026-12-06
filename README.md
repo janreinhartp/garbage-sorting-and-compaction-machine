@@ -139,7 +139,7 @@ Document set version: **1.4** (hardware design `04` is 1.3).
 | Digital inputs | 15 |
 | Digital outputs | 13 |
 
-A 16-channel output module is a possible starting point. Input capacity must cover 15 inputs plus spare channels. Air pressure, E-stop/guards, drive protection, and motor overload are hardwired and are not counted as Modbus DI. Confirm module electrical ratings, isolation, watchdog behavior, register maps, and spare channels before purchasing.
+Two N4D8B08 RS485 modules are the selected I/O (decided 2026-12-06), giving 16 output and 16 input channels against 13 DO and 15 DI. See `docs/07-io-schedule.md`. Air pressure, E-stop/guards, drive protection, and motor overload are hardwired and are not counted as Modbus DI. Confirm module electrical ratings, isolation, watchdog behavior, register maps, and spare channels before purchasing.
 
 ## 8. Initial Prototype Settings
 

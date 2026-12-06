@@ -3,7 +3,7 @@
 
 **Document ID:** PLAN-001  
 **Version:** 1.4  
-**Status:** Final
+**Status:** Design baseline (BOM open)
 
 ## 1. Objective
 
@@ -139,6 +139,8 @@ Deliverables:
 Exit criteria: simulated cycles and expected faults follow the defined transitions.
 
 ### Milestone 5: Conveyor and Item Tracking (Hard Gate)
+
+> **Deferred (owner decision, 2026-12-06):** conveyor drive characterisation is deferred. The conveyor runs on/off only for now. This milestone and Milestone 7 stay blocked until it is done.
 
 Tasks:
 

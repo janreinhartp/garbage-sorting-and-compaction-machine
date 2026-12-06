@@ -3,7 +3,7 @@
 
 **Document ID:** TR-001  
 **Version:** 1.4  
-**Status:** Final
+**Status:** Design baseline (BOM open)
 
 ## 1. System Overview
 
@@ -121,7 +121,7 @@ All outputs must match the selected module's voltage, current rating, isolation,
 | DO-12 | Buzzer | Audible alarm |
 | DO-13 | Ready lamp | Ready indication |
 
-**Total: 13 digital outputs.** A 16-channel output module is a possible starting point, subject to electrical validation and spare-channel requirements.
+**Total: 13 digital outputs.** Two N4D8B08 RS485 modules (8 relay outputs and 8 NPN inputs each) are the selected I/O, decided 2026-12-06. They give 16 output and 16 input channels against 13 DO and 15 DI. Module electrical ratings, power-up state and comms-loss behaviour are unverified. See `07-io-schedule.md`.
 
 ### Output Rules
 

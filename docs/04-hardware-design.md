@@ -3,7 +3,7 @@
 
 **Document ID:** HW-001  
 **Version:** 1.3  
-**Status:** Final (design baseline)
+**Status:** Design baseline (BOM open)
 
 ## 1. Design Summary
 
@@ -81,6 +81,7 @@ Calculate available cylinder force from pressure and effective piston area. Acco
 
 - The conveyor motor and drive are already selected for this prototype. Work within their measured start/stop behavior; do not assume a drive change for positioning accuracy.
 - Primary sequence is stop-and-sort: the belt stops at the sorting station before the plunger extends. Do not design the plungers as continuous-belt gates for the default build.
+- **Deferred (owner decision, 2026-12-06):** drive verification and characterisation are deferred. The conveyor runs on/off only for now. Timed positioning stays blocked until the Milestone 5 gate passes.
 - Position items by timed movement. A single item-present sensor at the camera station (DI-01) is the timing reference. There are no station sensors in the default I/O map.
 - Do not add a second camera for conveyor positioning.
 - Make each plunger face wide enough along the belt to tolerate the measured stopping variation of the chosen drive.
@@ -185,7 +186,8 @@ Total: 15 DI and 13 DO. Select modules after confirming voltage levels, output t
 ## 9. Electrical Design Requirements
 
 - Never connect field voltage directly to Raspberry Pi GPIO.
-- Check whether the remote outputs are relay, sourcing, or sinking type.
+- The remote outputs are relay contacts (N4D8B08). Their contact ratings and NO or NC type are unverified. Check the load ratings before wiring any valve or starter coil directly, and use interposing relays or contactors where the ratings are exceeded.
+- The N4D8B08 inputs are NPN. Sensors must be NPN, or the signal must be conditioned to suit.
 - Use suitable interposing relays or drivers when required.
 - Separate logic power from noisy motor and actuator circuits where practical.
 - Protect circuits with correctly rated fuses or breakers.
